@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D5EUSLDDQSA</title>
+
+<!-- Fuente Chivo desde Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --c1: #8C5346;
+    --c2: #633A33;
+    --c3: #1E242B;
+    --c4: #0D0F12;
+    --c5: #9BA7B2;
+    --c6: #D8DFE6;
+    --c7: #C99A49;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Chivo', 'Segoe UI', system-ui, sans-serif;
+    color: #FFFFFF;
+    background: var(--c4);
+  }
+
+  /* Imagen de fondo (sin animación) */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url("fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Overlay */
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(13,15,18,.35), rgba(13,15,18,.88) 75%),
+      linear-gradient(180deg, rgba(30,36,43,.55), rgba(13,15,18,.8));
+  }
+
+  /* Contenido */
+  .page {
+    position: relative;
+    z-index: 3;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+    text-align: center;
+    padding: 24px;
+  }
+
+  h1 {
+    font-family: 'Chivo', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 8vw, 5rem);
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    color: #FFFFFF;
+  }
+
+  /* Botón solo icono de volumen */
+  .play-btn {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--c5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .play-btn:hover { color: var(--c6); }
+
+  .play-btn svg {
+    width: 46px;
+    height: 46px;
+    fill: currentColor;
+  }
+
+  .play-btn.playing {
+    color: var(--c7);
+  }
+
+  @media (max-width: 600px) {
+    .play-btn { width: 64px; height: 64px; }
+    .play-btn svg { width: 40px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="page">
+    <h1>D5EUSLDDQSA</h1>
+
+    <button class="play-btn" id="playBtn" aria-label="Reproducir">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+      </svg>
+    </button>
+  </div>
+
+  <audio id="audio"></audio>
+
+<script>
+  // 🎵 CONFIGURA AQUÍ TUS 15 CANCIONES (carpeta music/)
+  const songs = [
+    { src: "music/cancion1.mp3"  },
+    { src: "music/cancion2.mp3"  },
+    { src: "music/cancion3.mp3"  },
+    { src: "music/cancion4.mp3"  },
+    { src: "music/cancion5.mp3"  },
+    { src: "music/cancion6.mp3"  },
+    { src: "music/cancion7.mp3"  },
+    { src: "music/cancion8.mp3"  },
+    { src: "music/cancion9.mp3"  },
+    { src: "music/cancion10.mp3" },
+    { src: "music/cancion11.mp3" },
+    { src: "music/cancion12.mp3" },
+    { src: "music/cancion13.mp3" },
+    { src: "music/cancion14.mp3" },
+    { src: "music/cancion15.mp3" }
+  ];
+
+  const audio = document.getElementById('audio');
+  const playBtn = document.getElementById('playBtn');
+
+  let currentIndex = 0;
+  let started = false;
+
+  function loadSong(index, autoplay = false) {
+    currentIndex = index;
+    audio.src = songs[index].src;
+    if (autoplay) {
+      audio.play().catch(err => console.warn('Error al reproducir:', err));
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (!started) {
+      started = true;
+      loadSong(0, true);
+      return;
+    }
+    if (audio.paused) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    const next = (currentIndex + 1) % songs.length;
+    loadSong(next, true);
+  });
+
+  audio.addEventListener('play', () => playBtn.classList.add('playing'));
+  audio.addEventListener('pause', () => playBtn.classList.remove('playing'));
+</script>
+</body>
+</html>

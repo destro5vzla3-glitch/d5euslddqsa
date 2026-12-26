@@ -36,7 +36,7 @@
     position: fixed;
     inset: 0;
     z-index: 0;
-    background-image: url("foto.jpg.jpg");
+    background-image: url("foto.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -73,6 +73,19 @@
     letter-spacing: -0.5px;
     line-height: 1.05;
     color: #FFFFFF;
+  }
+
+  /* Frase debajo del título */
+  .quote {
+    font-family: 'Chivo', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    color: #FFFFFF;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+    max-width: 90%;
+    opacity: 0.9;
   }
 
   /* Botón solo icono de volumen */
@@ -116,6 +129,8 @@
 
   <div class="page">
     <h1>D5EUSLDDQSA</h1>
+
+    <p class="quote">"Destro5 Es Uno Solo, Los Demas Destro Que Se Arregluen"</p>
 
     <button class="play-btn" id="playBtn" aria-label="Reproducir">
       <svg viewBox="0 0 24 24">
